@@ -28,7 +28,16 @@ void TitleScene::Update(Imase::ISceneController<SceneId>& sceneController, GameC
         m_menu->GetMenuState() == Effect3D::Menu::STATE::START)
     {
         gameContext.audio.Stop(m_bgmHandle);
-        sceneController.RequestSwitch(SceneId::GamePlayScene);
+
+        //
+        gameContext.fade.SetState(
+            Itsuki::Fade::State::FadeOut,
+            .5f,
+            [&sceneController]
+            { 
+                sceneController.RequestSwitch(SceneId::GamePlayScene);
+            });
+
     }
 
 

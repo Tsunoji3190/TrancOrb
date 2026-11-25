@@ -32,6 +32,11 @@ GamePlayScene::GamePlayScene()
 // 更新
 void GamePlayScene::Update(Imase::ISceneController<SceneId>& sceneController, GameContext& gameContext)
 {
+    //if (gameContext.fade.GetState() != Itsuki::Fade::State::Clear)
+    //{
+    //    return;
+    //}
+
 
     Imase::DebugRenderer& debugRenderer = gameContext.debugRenderer;
     // 経過時間を取得する
@@ -397,6 +402,8 @@ void GamePlayScene::Render(GameContext& gameContext)
 // シーン切り替え時に呼び出される関数
 void GamePlayScene::OnEnter(GameContext& gameContext)
 {
+
+
 	// プロジェクション行列を設定する
     m_projection = CreateProjectionMatrix(gameContext);
 
@@ -635,6 +642,8 @@ void GamePlayScene::OnEnter(GameContext& gameContext)
     //背景の画像設定
     m_background->SetTexture(L"Resources/Textures/Grid2.png");
 
+    // フェードを明ける
+    gameContext.fade.SetState(Itsuki::Fade::State::FadeIn);
 }
 
 

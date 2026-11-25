@@ -14,6 +14,7 @@
 #include "ImaseLib/DebugCamera.h"
 #include "ImaseLib/GridFloor.h"
 #include"SuzukiLib/Audio/AudioSystem.h"
+#include"ItsukiLib/Fade.h"
 
 // 各シーンに渡す共通リソースを記述してください
 struct GameContext
@@ -38,5 +39,8 @@ struct GameContext
 
 	//
 	SuzukiLib::Audio::AudioSystem& audio;
+
+	//フェード
+    Itsuki::Fade& fade;
 };
 

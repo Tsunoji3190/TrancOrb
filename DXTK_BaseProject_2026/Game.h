@@ -18,6 +18,8 @@
 
 #include"SuzukiLib/Audio/AudioSystem.h"
 
+#include"ItsukiLib/Fade.h"
+
 // A basic game implementation that creates a D3D11 device and
 // provides a game loop.
 class Game final : public DX::IDeviceNotify
@@ -94,4 +96,7 @@ private:
     Imase::SceneManager<SceneId, GameContext> m_sceneManager;
 
     std::unique_ptr<SuzukiLib::Audio::AudioSystem> m_audio;
+
+    //フェード
+    std::unique_ptr<Itsuki::Fade> m_fade;
 };

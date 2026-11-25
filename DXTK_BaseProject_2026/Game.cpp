@@ -49,7 +49,7 @@ void Game::Initialize(HWND window, int width, int height)
     m_timer.SetTargetElapsedSeconds(1.0 / 60);
     */
 
-        // シーンの登録
+    // シーンの登録
     m_sceneManager.RegisterScene<BaseScene>(SceneId::BaseScene);
     m_sceneManager.RegisterScene<GamePlayScene>(SceneId::GamePlayScene);
     m_sceneManager.RegisterScene<TitleScene>(SceneId::TitleScene);
@@ -58,14 +58,22 @@ void Game::Initialize(HWND window, int width, int height)
     //オーディオの初期化
     m_audio = std::make_unique<SuzukiLib::Audio::AudioSystem>();
 
+    //フェードの初期化
+    m_fade = std::make_unique<Itsuki::Fade>();
+    m_fade->Initialize(
+        m_deviceResources->GetD3DDevice(),
+        m_deviceResources->GetD3DDeviceContext(),
+        m_deviceResources->GetOutputSize() );
+
     // ゲームコンテキストの設定
     m_gameContext.emplace(m_timer,              // <- StepTimer
                           *m_deviceResources,   // <- DeviceResources
                           m_keyboardTracker,    // <- KeyboardTracker
                           m_mouseButtonTracker, // <- MouseButtonTracker
                           *m_states,            // <- CommonStates
-                          *m_debugRenderer,      // <- DebugRenderer
-                          *m_audio
+                          *m_debugRenderer,     // <- DebugRenderer
+                          *m_audio, 
+                          *m_fade
     );
 
     // 起動シーンの設定
@@ -105,6 +113,9 @@ void Game::Update(DX::StepTimer const& timer)
     //auto mouse = Mouse::Get().GetState();
     //m_mouseButtonTracker.Update(mouse);
 
+    //フェードの更新
+    m_fade->Update(elapsedTime);
+
     // シーンの更新
     m_sceneManager.Update(*m_gameContext);
 }
@@ -130,6 +141,9 @@ void Game::Render()
 
     // シーンの描画
     m_sceneManager.Render(*m_gameContext);
+
+    //フェードの描画
+    m_fade->Render();
 
     // デバッグ関連の文字列などを描画
     m_debugRenderer->Render(context, m_states.get());
