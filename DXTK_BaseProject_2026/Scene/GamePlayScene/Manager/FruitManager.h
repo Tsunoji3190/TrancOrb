@@ -161,7 +161,7 @@ private:
     static constexpr int FIRST_ORBVALUE = 1;
 
     //インターバル
-    static constexpr float FIRST_INTERVAL = 5;
+    static constexpr float FIRST_INTERVAL = 10;
 
     //収集フェーズ始めに存在するフルーツ
     static constexpr int FIRST = 0;

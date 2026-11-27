@@ -30,7 +30,7 @@ void TitleScene::Update(Imase::ISceneController<SceneId>& sceneController, GameC
         gameContext.audio.Stop(m_bgmHandle);
 
         //
-        gameContext.fade.SetState(
+        gameContext.fade.SetFade(
             Itsuki::Fade::State::FadeOut,
             .5f,
             [&sceneController]

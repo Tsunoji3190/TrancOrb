@@ -129,7 +129,7 @@ namespace Itsuki
             d.AddChain("Speed", "First", {-65, 65}, SkillEffect::Speed, {{1, 3}, {1, 6}, {1, 9}});
 
             // フルーツのインターバル
-            d.AddChain("Interval", "First", {65, -65}, SkillEffect::Interval, {{1, 3}, {1, 20}, {1, 100}});
+            d.AddChain("Interval", "First", {65, -65}, SkillEffect::Interval, {{1.5, 3}, {1.5, 20}, {2, 100}});
 
             // 制限時間の延長
             d.AddChain("Time", "First", {-65, -65}, SkillEffect::Time, {{1, 3}, {1, 50}, {1, 200}});

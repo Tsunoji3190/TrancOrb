@@ -6,13 +6,12 @@
 #include <unordered_set>
 
 // プレイヤーが持っているスキル
-enum struct SkillID
+enum class SkillID
 {
     Dash = 0, // 走れるように
     Vacuum,   // 存在するフルーツをすべて吸い込む
     fever,    //  
 };
-
 
 class Player :public Obj
 {

@@ -81,12 +81,18 @@ namespace Itsuki
                 player.GetStatus().haveFruit -= m_cost;
 
                 gameContext.audio.PlayOneShot("Buy",        
-                    SuzukiLib::Audio::AudioPlayDesc{SuzukiLib::Audio::AudioChannel::Se, 0.3});
+                    SuzukiLib::Audio::AudioPlayDesc{SuzukiLib::Audio::AudioChannel::Se, 0.2});
 
                 m_isGet = true;
                 m_imageButton.SetColor(Colors::White);
 
                 return true;
+            }
+            else
+            {
+                gameContext.audio.PlayOneShot("NotBuy",
+                                              SuzukiLib::Audio::AudioPlayDesc{SuzukiLib::Audio::AudioChannel::Se, 0.2});
+
             }
 
             return false;

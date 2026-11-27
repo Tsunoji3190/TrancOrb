@@ -63,7 +63,6 @@ namespace Itsuki
             if (m_t < 0.0f)
                 return;
 
-            // SpriteBatchの標準ブレンドはプリ乗算アルファなので、RGBにもαを掛ける
             DirectX::SimpleMath::Color c = m_color;
             c = DirectX::SimpleMath::Color(c.x * m_t, c.y * m_t, c.z * m_t, m_t);
 
@@ -72,8 +71,8 @@ namespace Itsuki
             m_spriteBatch->End();
         }
 
-        //ステートの設定
-        void SetState(State state, float duration = 0.5f, std::function<void()> sceneChanged = nullptr)
+        //フェードの設定
+        void SetFade(State state, float duration = 0.5f, std::function<void()> sceneChanged = nullptr)
         {
             //どの状態か
             m_state = state;
@@ -81,9 +80,18 @@ namespace Itsuki
             //どれだけの長さでするか
             m_duration = duration;
 
+            //どのシーンにするか
             m_sceneChanged = sceneChanged;
         }
 
+        //現在のステートの取得
+        State GetState() const
+        {
+            return m_state;
+        }
+
+
+    //--------------------それぞれの画面遷移の行動--------------------//
     private:
 
         //フェードインの行動
@@ -129,13 +137,6 @@ namespace Itsuki
 
         }
 
-        //
-        State GetState() const
-        {
-            return m_state;
-        }
-
-
     private:
 
 
@@ -154,13 +155,13 @@ namespace Itsuki
         float m_t = 0.0f; 
 
         //時間の保持
-        float m_elapsed;
+        float m_elapsed=0.0f;
 
         //現在の状態を占めす
-        State m_state;
+        State m_state=State::Clear;
 
         //間隔を示す
-        float m_duration;
+        float m_duration=0.0f;
 
         //シーンの移動を行う関数を入れる
         std::function<void()> m_sceneChanged; 

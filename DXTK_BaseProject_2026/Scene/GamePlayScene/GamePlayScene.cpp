@@ -32,10 +32,10 @@ GamePlayScene::GamePlayScene()
 // 更新
 void GamePlayScene::Update(Imase::ISceneController<SceneId>& sceneController, GameContext& gameContext)
 {
-    //if (gameContext.fade.GetState() != Itsuki::Fade::State::Clear)
-    //{
-    //    return;
-    //}
+    if (gameContext.fade.GetState() != Itsuki::Fade::State::Clear)
+    {
+        return;
+    }
 
 
     Imase::DebugRenderer& debugRenderer = gameContext.debugRenderer;
@@ -613,8 +613,10 @@ void GamePlayScene::OnEnter(GameContext& gameContext)
     gameContext.audio.LoadSound("SkillBgm", "Resources/Audio/Bgm/クロスロード.wav");
     gameContext.audio.LoadSound("GetFruit", "Resources/Audio/Se/se_hirameki02.wav");
     gameContext.audio.LoadSound("Jump", "Resources/Audio/Se/se_bound1.wav");
-    gameContext.audio.LoadSound("Stop", "Resources/Audio/Se/電子ルーレットの出目が点滅.wav");
     gameContext.audio.LoadSound("Buy", "Resources/Audio/Se/5ac8850c.wav");
+    gameContext.audio.LoadSound("NotBuy", "Resources/Audio/Se/電子ルーレットの出目が点滅.wav");
+    gameContext.audio.LoadSound("Throw", "Resources/Audio/Se/Motion-Swish04-2(Single).wav");
+    gameContext.audio.LoadSound("Cursor", "Resources/Audio/Se/カーソル移動2.wav");
 
 
     SuzukiLib::Audio::AudioPlayDesc desc;
@@ -643,7 +645,7 @@ void GamePlayScene::OnEnter(GameContext& gameContext)
     m_background->SetTexture(L"Resources/Textures/Grid2.png");
 
     // フェードを明ける
-    gameContext.fade.SetState(Itsuki::Fade::State::FadeIn);
+    gameContext.fade.SetFade(Itsuki::Fade::State::FadeIn);
 }
 
 
