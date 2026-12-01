@@ -475,7 +475,7 @@ void GamePlayScene::OnEnter(GameContext& gameContext)
     Itsuki::CollisionParams wall4 = {{0.0f, 0.0f, 4.2f}, {-10.0f, -11.0f, .0f}, {10.0f, 9.0f, .1f}, {0}};
 
     ///プレイヤー
-    Itsuki::CollisionParams player = {{0.0f, 0.5f, 3.0f}, {-.15f, -.15f, -.15f}, {0.15f, 0.15f, 0.15f}, {0.3}};
+    Itsuki::CollisionParams player = {{0.0f, 1.5f, 3.0f}, {-.15f, -.15f, -.15f}, {0.15f, 0.15f, 0.15f}, {0.3}};
 
     //ロケット
     Itsuki::CollisionParams rocket = {{0.0f, .75f, 0.0f}, {-0.25, -.5, -0.25}, {0.25, .5, 0.25}, {0.5}};

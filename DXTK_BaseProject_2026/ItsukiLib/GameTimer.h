@@ -71,7 +71,7 @@ namespace Itsuki
 
     private:
         // 最初の時間
-        static constexpr float FIRST_TIMER = 0;
+        static constexpr float FIRST_TIMER = 50;
 
     private:
         // 経過時間

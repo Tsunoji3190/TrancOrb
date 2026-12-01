@@ -1,5 +1,8 @@
 #include "pch.h"
 #include "Player.h"
+#include"PlayerState/PlayerStand.h"
+#include"PlayerState/PlayerWalk.h"
+#include"PlayerState/PlayerJump.h"
 
 using namespace DirectX;
 
@@ -53,16 +56,16 @@ void Player::Initialze()
     SetPosition(m_collider->GetParam().pos);
 
     AddPlayerState(State::Stand, std::make_unique<PlayerStand>(this));
+    AddPlayerState(State::Walk, std::make_unique<PlayerWalk>(this));
+    AddPlayerState(State::Jump, std::make_unique<PlayerJump>(this));
+
+    //最初のステートを”立ち”に設定する
+    ChangePlayerState(State::Stand);
 
 }
 
 void Player::Update(float elapsedTime)
 {
-    //↓最終これだけになるはず
-    //m_state->Update(elapsedTime);
-
-
-    auto kb = Keyboard::Get().GetState();
 
     // マウスの取得
     auto state = Mouse::Get().GetState();
@@ -97,98 +100,43 @@ void Player::Update(float elapsedTime)
     //移動する方向の初期化
     m_direction = SimpleMath::Vector3::Zero;
 
-    //対応したキーごとに移動する方向を変える
-    if (kb.W)
-        m_direction += SimpleMath::Vector3::Forward;
-    if (kb.S)
-        m_direction += SimpleMath::Vector3::Backward;
-    if (kb.A)
-        m_direction += SimpleMath::Vector3::Left;
-    if (kb.D)
-        m_direction += SimpleMath::Vector3::Right;
+
+    // ↓最終これだけになるはず
+    m_state->Update(elapsedTime);
 
 
-    //向きを取得して移動させる
-    if (m_direction.LengthSquared() > 0.0f)
-    {
-        m_direction.Normalize();
-        SimpleMath::Vector3 worldDir = SimpleMath::Vector3::Transform(m_direction, rotY);
 
-        m_velocity.x = worldDir.x * GetStatus().speed;
-        m_velocity.z = worldDir.z * GetStatus().speed;
-    }
-    else
-    {
-        m_velocity.x = 0.0f;
-        m_velocity.z = 0.0f;
-    }
+    ////もしフィーバースキルがアンロックされていて、Intervalが終わっていてEキーが押されたら
+    //if (m_unlockedSkills.contains(SkillID::fever) && m_feverInterval<0 && kb.E)
+    //{
+    //    //フィーバー状態にする
+    //    SetFever(true);
 
-    //スペースキーでジャンプ
-    if (m_gameContext.keyboardTracker.pressed.Space && m_isGround)
-    {
-        m_gameContext.audio.PlayOneShot("Jump");
-        m_velocity.y = GetStatus().jump;
-        m_isGround = false;
+    //    //インターバルを戻しておく
+    //    m_feverInterval = m_maxFeverInterval;
+    //}
 
-    }
-    else if (m_velocity.y>=0 && !m_isGround)
-    {
-        //落下させる
-        m_velocity.y -= 0.05 * elapsedTime;
-    }
+    ////フィーバー状態だったら
+    //if (GetFever())
+    //{
+    //    //フィーバー時間を経過させる
+    //    m_feverelapsed += elapsedTime;
+    //    
+    //    //制限時間に達したら
+    //    if (m_feverelapsed > m_fevertime)
+    //    {
+    //        //フィーバータイムを終了する
+    //        SetFever(false);
 
-    // 重力を速度に加える
-    if (!m_isGround)
-    {
-        m_velocity.y -= Itsuki::Physics::GRAVITY * elapsedTime;
-    }
-
-    //位置の計算を行う
-    m_position += m_velocity * elapsedTime;
-
-    //一定のところまで落下したら
-    if (m_position.y <= -10)
-    {
-        //初期位置へ戻す
-        m_position = {0, 1, 0};
-
-    }
-
-    // 当たり判定も移動させる
-    m_collider->SetPosition(m_position);
-
-
-    //もしフィーバースキルがアンロックされていて、Intervalが終わっていてEキーが押されたら
-    if (m_unlockedSkills.contains(SkillID::fever) && m_feverInterval<0 && kb.E)
-    {
-        //フィーバー状態にする
-        SetFever(true);
-
-        //インターバルを戻しておく
-        m_feverInterval = m_maxFeverInterval;
-    }
-
-    //フィーバー状態だったら
-    if (GetFever())
-    {
-        //フィーバー時間を経過させる
-        m_feverelapsed += elapsedTime;
-        
-        //制限時間に達したら
-        if (m_feverelapsed > m_fevertime)
-        {
-            //フィーバータイムを終了する
-            SetFever(false);
-
-            //リセットしておく
-            m_feverelapsed = 0;
-        }
-    }
-    else    //ちがかったら
-    {
-        //インターバルを減らす
-        m_feverInterval -= elapsedTime;
-    }
+    //        //リセットしておく
+    //        m_feverelapsed = 0;
+    //    }
+    //}
+    //else    //ちがかったら
+    //{
+    //    //インターバルを減らす
+    //    m_feverInterval -= elapsedTime;
+    //}
 
 }
 

@@ -216,6 +216,7 @@
     <ClInclude Include="ItsukiLib\Stage.h" />
     <ClInclude Include="ItsukiLib\ThrowableObject.h" />
     <ClInclude Include="nlohmann\json.hpp" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerJump.h" />
     <ClInclude Include="Scene\ClearScene\ClearScene.h" />
     <ClInclude Include="Scene\ClearScene\TitleBackButton.h" />
     <ClInclude Include="Scene\GamePlayScene\BackButton.h" />
@@ -267,6 +268,7 @@
     <ClCompile Include="ItsukiLib\CollisionChecker.cpp" />
     <ClCompile Include="ItsukiLib\Stage.cpp" />
     <ClCompile Include="ItsukiLib\ThrowableObject.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerJump.cpp" />
     <ClCompile Include="Scene\ClearScene\ClearScene.cpp" />
     <ClCompile Include="Scene\GamePlayScene\Player.cpp" />
     <ClCompile Include="ItsukiLib\SphereCollider.cpp" />
@@ -280,6 +282,8 @@
     <ClCompile Include="Scene\BaseScene\BaseScene.cpp" />
     <ClCompile Include="Scene\GamePlayScene\GamePlayScene.cpp" />
     <ClCompile Include="Scene\GamePlayScene\Fruit.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerStand.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerWalk.cpp" />
     <ClCompile Include="Scene\TitleScene\TitleScene.cpp" />
     <ClCompile Include="SuzukiLib\Audio\AudioSystem.cpp" />
     <ClCompile Include="SuzukiLib\Audio\Internal\AudioVolumeMixer.cpp" />

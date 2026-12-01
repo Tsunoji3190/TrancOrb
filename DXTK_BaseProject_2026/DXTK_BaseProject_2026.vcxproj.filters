@@ -121,6 +121,7 @@
     <ClInclude Include="Scene\GamePlayScene\PlayerState\IPlayerState.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStand.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerWalk.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerJump.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -181,6 +182,9 @@
       <Filter>ItsukiLib</Filter>
     </ClCompile>
     <ClCompile Include="ItsukiLib\ThrowableObject.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerStand.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerWalk.cpp" />
+    <ClCompile Include="Scene\GamePlayScene\PlayerState\PlayerJump.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />

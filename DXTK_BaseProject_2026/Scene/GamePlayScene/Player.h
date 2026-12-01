@@ -51,7 +51,6 @@ public:
     {
         Walk,  // 歩いてる状態
         Jump,  // 飛んでいる状態
-        Fall,  // 落ちている状態
         Stand, // たっている状態
     };
 
@@ -111,6 +110,19 @@ public:
     DirectX::SimpleMath::Vector3 GetFacingAngleRad() const
     {
         return m_facingAngleRad;
+    }
+
+    //視点の方向を取得する
+    SimpleMath::Vector3 GetWorldDirection()
+    {
+        // 回転行列を作成する
+        SimpleMath::Matrix rotY = SimpleMath::Matrix::CreateRotationY(m_facingAngleRad.y);
+
+        m_direction.Normalize();
+
+        SimpleMath::Vector3 worldDir = SimpleMath::Vector3::Transform(m_direction, rotY);
+
+        return worldDir;
     }
 
     void ResetAngle()
