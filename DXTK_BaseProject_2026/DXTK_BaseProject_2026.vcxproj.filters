@@ -118,6 +118,9 @@
     </ClInclude>
     <ClInclude Include="ItsukiLib\ThrowableObject.h" />
     <ClInclude Include="ItsukiLib\Fade.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\IPlayerState.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStand.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerWalk.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />

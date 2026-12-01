@@ -52,10 +52,15 @@ void Player::Initialze()
     //位置の設定
     SetPosition(m_collider->GetParam().pos);
 
+    AddPlayerState(State::Stand, std::make_unique<PlayerStand>(this));
+
 }
 
 void Player::Update(float elapsedTime)
 {
+    //↓最終これだけになるはず
+    //m_state->Update(elapsedTime);
+
 
     auto kb = Keyboard::Get().GetState();
 

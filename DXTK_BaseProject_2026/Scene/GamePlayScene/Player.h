@@ -4,6 +4,12 @@
 #include"ItsukiLib/SphereCollider.h"
 #include "GameContext.h"
 #include <unordered_set>
+#include "PlayerState/IPlayerState.h"
+#include <utility>
+
+class PlayerStand;
+class PlayerWalk;
+
 
 // プレイヤーが持っているスキル
 enum class SkillID
@@ -12,6 +18,8 @@ enum class SkillID
     Vacuum,   // 存在するフルーツをすべて吸い込む
     fever,    //  
 };
+
+
 
 class Player :public Obj
 {
@@ -34,6 +42,17 @@ private:
         //掴む強さ
         int CarryPower = 1;
         
+    };
+
+public:
+
+    // プレイヤーの基本動作
+    enum class State
+    {
+        Walk,  // 歩いてる状態
+        Jump,  // 飛んでいる状態
+        Fall,  // 落ちている状態
+        Stand, // たっている状態
     };
 
 public:
@@ -76,6 +95,18 @@ public:
         m_velocity = velocity;
     }
 
+    //移動の方向を返す
+    DirectX::SimpleMath::Vector3 GetDirection()
+    {
+        return m_direction;
+    }
+
+    //移動の方向を設定する
+    void SetDirection(DirectX::SimpleMath::Vector3 direction)
+    {
+        m_direction = direction;
+    }
+
     // 向いている角度を取得する関数
     DirectX::SimpleMath::Vector3 GetFacingAngleRad() const
     {
@@ -88,14 +119,43 @@ public:
         m_nextmousedelta = true;
     }
 
+    //地面についているか設定する
     void SetIsGround(bool isGround)
     {
         m_isGround = isGround;
     }
 
+    //地面についているか取得
     bool GetIsGround()
     {
         return m_isGround;
+    }
+
+    //ステートを追加する
+    void AddPlayerState(State stateID,std::unique_ptr<IPlayerState> state)
+    {
+        // 中身が無い場合は登録しない
+        if (state == nullptr)
+        {
+            return;
+        }
+        // ステートIDと一緒に持つ
+        m_states.emplace_back(stateID, std::move(state));
+
+    }
+
+    //プレイヤーのステートを変更する
+    void ChangePlayerState(State statename)
+    {
+        //ステート格納庫を見る
+        for (auto& [id, name] : m_states)
+        {
+            //もしIDが一致するものがあればそれに変更する
+            if (id == statename)
+            {
+                m_state = name.get();
+            }
+        }
     }
 
     //-----------------------強化に使う部分-----------------------//
@@ -240,7 +300,13 @@ private:
     bool m_isGround;
 
     //持っているかどうか判定
-    bool m_isHeld=false;
+    bool m_isHeld = false;
+
+    // ステートの保管庫
+    std::vector<std::pair<State, std::unique_ptr<IPlayerState>>> m_states;
+
+    //実際に行うステート
+    IPlayerState* m_state;
 
     //----------変化するパラメータ----------//
 private:
