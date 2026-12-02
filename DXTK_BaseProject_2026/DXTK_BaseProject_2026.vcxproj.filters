@@ -122,6 +122,7 @@
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStand.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerWalk.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerJump.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStateBase.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />

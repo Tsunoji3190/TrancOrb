@@ -2,7 +2,9 @@
 #include "PlayerStand.h"
 #include"../Player.h"
 
-PlayerStand::PlayerStand(Player* player) : m_player(player)
+PlayerStand::PlayerStand(Player* player) 
+    : PlayerStateBase(player)
+     ,m_player(player)
 
 {
 
@@ -13,86 +15,9 @@ void PlayerStand::Update(float elapsedtime)
     auto kb = Keyboard::Get().GetState();
 
     // TODO:対応したキーごとに移動する方向を変え,WalkStateに変える
-    if (kb.W)
+    if (SetMoveDirection() != SimpleMath::Vector3::Zero)
     {
-        m_player->SetDirection(SimpleMath::Vector3::Forward);
-
-        // 向きを取得して移動させる
-        if (m_player->GetDirection().LengthSquared() > 0.0f)
-        {
-            auto world = m_player->GetWorldDirection();
-
-            // 加速の設定
-            SimpleMath::Vector3 vel = {world.x * m_player->GetStatus().speed, m_player->GetVelocity().y,
-                                       world.z * m_player->GetStatus().speed};
-
-            m_player->SetVelocity(vel);
-        }
-
-
         m_player->ChangePlayerState(Player::State::Walk);
-
-
-
-    }
-    if (kb.S)
-    {
-        m_player->SetDirection(SimpleMath::Vector3::Backward);
-
-                // 向きを取得して移動させる
-        if (m_player->GetDirection().LengthSquared() > 0.0f)
-        {
-            auto world = m_player->GetWorldDirection();
-
-            //加速の設定
-            SimpleMath::Vector3 vel = {world.x * m_player->GetStatus().speed, m_player->GetVelocity().y,
-                                       world.z * m_player->GetStatus().speed};
-
-            m_player->SetVelocity(vel);
-        }
-
-        m_player->ChangePlayerState(Player::State::Walk);
-
-
-    }
-    if (kb.A)
-    {
-        m_player->SetDirection(SimpleMath::Vector3::Left);
-
-                // 向きを取得して移動させる
-        if (m_player->GetDirection().LengthSquared() > 0.0f)
-        {
-            auto world = m_player->GetWorldDirection();
-
-            // 加速の設定
-            SimpleMath::Vector3 vel = {world.x * m_player->GetStatus().speed, m_player->GetVelocity().y,
-                                       world.z * m_player->GetStatus().speed};
-
-            m_player->SetVelocity(vel);
-        }
-
-        m_player->ChangePlayerState(Player::State::Walk);
-
-    }
-
-    if (kb.D)
-    {
-        m_player->SetDirection(SimpleMath::Vector3::Right);
-
-                // 向きを取得して移動させる
-        if (m_player->GetDirection().LengthSquared() > 0.0f)
-        {
-            auto world = m_player->GetWorldDirection();
-
-            // 加速の設定
-            SimpleMath::Vector3 vel = {world.x * m_player->GetStatus().speed, m_player->GetVelocity().y,
-                                       world.z * m_player->GetStatus().speed};
-
-            m_player->SetVelocity(vel);
-        }
-
-        m_player->ChangePlayerState(Player::State::Walk);
-
     }
 
     //地面についてるならスペースキーでジャンプする
@@ -104,8 +29,7 @@ void PlayerStand::Update(float elapsedtime)
 
     }
 
-    auto pos = m_player->GetPosition() + (m_player->GetVelocity() * elapsedtime);
+    //位置の更新
+    PosUpdate(elapsedtime);
 
-    m_player->SetPosition(pos);
-    m_player->GetCollider()->SetPosition(pos);
 }

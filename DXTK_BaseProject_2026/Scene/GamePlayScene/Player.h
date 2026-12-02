@@ -118,7 +118,6 @@ public:
         // 回転行列を作成する
         SimpleMath::Matrix rotY = SimpleMath::Matrix::CreateRotationY(m_facingAngleRad.y);
 
-        m_direction.Normalize();
 
         SimpleMath::Vector3 worldDir = SimpleMath::Vector3::Transform(m_direction, rotY);
 

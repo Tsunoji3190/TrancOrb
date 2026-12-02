@@ -232,6 +232,7 @@
     <ClInclude Include="Scene\GamePlayScene\Fruit.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\IPlayerState.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStand.h" />
+    <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerStateBase.h" />
     <ClInclude Include="Scene\GamePlayScene\PlayerState\PlayerWalk.h" />
     <ClInclude Include="Scene\GamePlayScene\Rocket.h" />
     <ClInclude Include="Scene\SceneId.h" />

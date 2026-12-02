@@ -1,9 +1,11 @@
+#pragma once
+
 #include "pch.h"
-#include"IPlayerState.h"
+#include"PlayerStateBase.h"
 
 class Player;
 
-class PlayerWalk:public IPlayerState
+class PlayerWalk : public PlayerStateBase
 {
 public:
     //コンストラクタ
@@ -17,4 +19,3 @@ private:
 
 };
 
-#pragma once

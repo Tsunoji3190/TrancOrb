@@ -20,8 +20,9 @@ Player::Player(const GameContext& gameContext, const DirectX::SimpleMath::Matrix
     , m_isCleared{false}
     , m_feverelapsed{0}
     , m_isfevered{false}
-    , m_fevertime{0},
-      m_feverInterval{0}
+    , m_fevertime{0}
+    , m_feverInterval{0}
+    , m_state{nullptr}
 {
     //当たり判定を設定する
     SetCollider(std::move(collider));

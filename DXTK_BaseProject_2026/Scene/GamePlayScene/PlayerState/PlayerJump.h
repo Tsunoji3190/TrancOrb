@@ -1,9 +1,9 @@
 #pragma once
-#include "IPlayerState.h"
+#include "PlayerStateBase.h"
 
 class Player;
 
-class PlayerJump : public IPlayerState
+class PlayerJump : public PlayerStateBase
 {
 public:
     // コンストラクタ

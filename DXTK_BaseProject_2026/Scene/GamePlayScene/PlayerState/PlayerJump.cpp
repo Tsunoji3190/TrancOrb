@@ -2,7 +2,9 @@
 #include "PlayerJump.h"
 #include"../Player.h"
 
-PlayerJump::PlayerJump(Player* player) : m_player{player}
+PlayerJump::PlayerJump(Player* player) 
+    : PlayerStateBase(player)
+    , m_player{player}
 {
 }
 
@@ -12,11 +14,10 @@ void PlayerJump::Update(float elapsedtime)
     //地面についていない状態であれば
     if (m_player->GetVelocity().y > 0.0 && !m_player->GetIsGround())
     {
-        //速度の設定
-        auto velY = m_player->GetVelocity().y - 0.05f * elapsedtime;
+        auto dir = SetMoveDirection();
 
-        SimpleMath::Vector3 vel = {m_player->GetVelocity().x, velY, m_player->GetVelocity().z};
-        m_player->SetVelocity(vel);
+        ApplyHorizontalVelocity(dir);
+
     }
 
     // 重力を速度に加える
@@ -44,8 +45,5 @@ void PlayerJump::Update(float elapsedtime)
 
     }
 
-    auto pos = m_player->GetPosition() + (m_player->GetVelocity() * elapsedtime);
-
-    m_player->SetPosition(pos);
-    m_player->GetCollider()->SetPosition(pos);
+    PosUpdate(elapsedtime);
 }
