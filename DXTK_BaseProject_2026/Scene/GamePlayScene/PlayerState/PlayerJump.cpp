@@ -11,22 +11,20 @@ PlayerJump::PlayerJump(Player* player)
 void PlayerJump::Update(float elapsedtime)
 {
 
-    //地面についていない状態であれば
-    if (m_player->GetVelocity().y > 0.0 && !m_player->GetIsGround())
-    {
-        auto dir = SetMoveDirection();
-
-        ApplyHorizontalVelocity(dir);
-
-    }
 
     // 重力を速度に加える
      if (!m_player->GetIsGround())
     {
-         // 速度の設定
+         //水平方向の移動
+         auto dir = SetMoveDirection();
+         ApplyHorizontalVelocity(dir);
+
+         // Y軸の速度の設定
          auto velY = m_player->GetVelocity().y - Itsuki::Physics::GRAVITY * elapsedtime;
 
+
          SimpleMath::Vector3 vel = {m_player->GetVelocity().x, velY, m_player->GetVelocity().z};
+
          m_player->SetVelocity(vel);
 
      }
@@ -34,6 +32,9 @@ void PlayerJump::Update(float elapsedtime)
     //地面についたら
     if (m_player->GetIsGround())
     {
+        //速度を０にする
+        m_player->SetVelocity(SimpleMath::Vector3::Zero);
+
         m_player->ChangePlayerState(Player::State::Stand);
     }
 

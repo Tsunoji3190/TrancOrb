@@ -141,6 +141,12 @@ public:
     {
         return m_isGround;
     }
+    
+    //指定の音を一回鳴らす
+    void PlayOneShot(std::string sound)
+    {
+        m_gameContext.audio.PlayOneShot(sound);
+    }
 
     //ステートを追加する
     void AddPlayerState(State stateID,std::unique_ptr<IPlayerState> state)

@@ -65,27 +65,35 @@ void GamePlayScene::Update(Imase::ISceneController<SceneId>& sceneController, Ga
 
     GamePlayCamera(elapsedTime);
 
+    // 地面に接してないとしておく
+    m_player->SetIsGround(false);
+
+    //ステージの位置用
     int i = 0;
+
     // ステージとの当たり判定
-    for (auto& Stage:m_stageManager->GetStages())
+    for (auto& Stage : m_stageManager->GetStages())
     {
+        //押し出し量
         SimpleMath::Vector3 separation;
+
+        //
         if (m_collisionChecker->GetSeparation(*m_player->GetCollider(), *Stage->GetCollider(), separation))
         {
+            //押し出し後の位置
             const auto correctedPosition = m_player->GetPosition() + separation;
 
             m_player->SetPosition(correctedPosition);
             m_player->GetCollider()->SetPosition(correctedPosition);
 
             // 重力加速でのめり込みが起きないようにする
-            if (separation.y > 0)
+            if (separation.y >= 0 && separation.x == 0 && separation.z == 0)
             {
                 m_player->SetIsGround(true);
-
-                m_player->SetVelocity({m_player->GetVelocity().x, 0, m_player->GetVelocity().z});
+                //Y
+                m_player->SetVelocity({m_player->GetVelocity().x, 0.f, m_player->GetVelocity().z});
 
             }
-
         }
 
         // 投げれるオブジェクトの更新
@@ -475,7 +483,7 @@ void GamePlayScene::OnEnter(GameContext& gameContext)
     Itsuki::CollisionParams wall4 = {{0.0f, 0.0f, 4.2f}, {-10.0f, -11.0f, .0f}, {10.0f, 9.0f, .1f}, {0}};
 
     ///プレイヤー
-    Itsuki::CollisionParams player = {{0.0f, 1.5f, 3.0f}, {-.15f, -.15f, -.15f}, {0.15f, 0.15f, 0.15f}, {0.3}};
+    Itsuki::CollisionParams player = {{0.0f, 0.4f, 3.0f}, {-.15f, -.15f, -.15f}, {0.15f, 0.15f, 0.15f}, {0.3}};
 
     //ロケット
     Itsuki::CollisionParams rocket = {{0.0f, .75f, 0.0f}, {-0.25, -.5, -0.25}, {0.25, .5, 0.25}, {0.5}};
